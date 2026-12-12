@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light"><meta name="supported-color-schemes" content="light"><style id="lightonly">:root{color-scheme:only light!important}html{background:#e6efff}</style>
 <meta name="theme-color" content="#e6efff">
 <title>Link – Try the App</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔗%3C/text%3E%3C/svg%3E">
@@ -135,7 +135,7 @@ const ZM={nar:2.05,two:1.6,wide:1.5};function zoomFor(c){const w=innerWidth,z=ZM
 let SC='';function show(h,dir,cb){const c=SC;SC='';const w=A.firstElementChild,go=()=>{A.innerHTML=`<div class="scr ${dir=='l'?'inl':dir=='f'?'fd':'inr'} ${c}">${h}</div>`;zoomFor(c);window.scrollTo(0,0);cb&&cb()};
  if(w&&dir!='f'){w.style.transition='transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s';w.style.transform=`translateX(${dir=='l'?'100%':'-100%'})`;w.style.opacity=0;setTimeout(go,380)}else go()}
 
-function splash(){if(innerWidth>=1000)document.documentElement.style.zoom=String(2.1*Math.min(1,innerWidth/1920));A.innerHTML=`<div class="scr" style="min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><svg class="spl"><use href="#lg"/></svg><h1 class="g up" style="font-size:58px;--i:5">Link</h1><p class="up" style="--i:7">One platform for every job.</p></div>`;setTimeout(()=>welcome('r'),2400)}
+function splash(){if(innerWidth>=1000)document.documentElement.style.zoom=String(2.1*Math.min(1,innerWidth/1920));A.innerHTML=`<div class="scr" style="min-height:${Math.round(innerHeight/(parseFloat(document.documentElement.style.zoom)||1)*.7)}px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><svg class="spl"><use href="#lg"/></svg><h1 class="g up" style="font-size:58px;--i:5">Link</h1><p class="up" style="--i:7">One platform for every job.</p></div>`;setTimeout(()=>welcome('r'),2400)}
 function welcome(dir){clr();S=[];document.body.classList.add('on');$('pb').style.width='0';
  SC='nar';show(`<div style="text-align:center;margin-top:20px"><h1 style="font-size:36px">Who are you?</h1><p>Choose to start. It takes one minute.</p></div><div style="display:flex;gap:16px;justify-content:center;margin-top:36px"><div class="shape up" style="--i:1;border-radius:50%" data-r="emp">${SCN.emp}<b class="sl">Job Seeker</b></div><div class="shape up" style="--i:3;border-radius:34px" data-r="co">${SCN.co}<b class="sl">Company</b></div></div>`,dir||'r',()=>A.querySelectorAll('.shape').forEach(el=>el.onclick=()=>{vib(15);grow(el,el.dataset.r)}))}
 function grow(el,r){const b=el.getBoundingClientRect(),cs=getComputedStyle(el),g=document.createElement('div');g.className='grow';
@@ -417,6 +417,38 @@ window.addSk=function(){
 .scr.wide .gridc .mc{padding:12px 14px}
 .scr.wide .gridc .ck{margin:6px 0 0!important}
 .scr.wide .gridc .btn.alt{margin-top:6px!important}
+}
+</style>
+<style id="nofit2">
+@media (min-width:1000px){
+.scr:has(.tiles){display:grid;grid-template-columns:auto auto 1fr;column-gap:22px;align-items:center}
+.scr:has(.tiles)>:nth-child(1){grid-column:1;grid-row:1}
+.scr:has(.tiles)>:nth-child(2){grid-column:2;grid-row:1;margin:0!important}
+.scr:has(.tiles)>:nth-child(3){grid-column:3;grid-row:1;margin:0!important}
+.scr:has(.tiles)>.tiles{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.scr:has(.tiles) .tile{height:92px}
+.scr:has(.tiles>.tile:nth-child(16))>.tiles{grid-template-columns:repeat(6,1fr);gap:8px}
+.scr:has(.tiles>.tile:nth-child(16)) .tile{height:54px}
+#app:has(.tiles){padding-bottom:14px}
+#app:has(.scr.two){padding-bottom:12px}
+.scr.wide .gridc{gap:8px;margin-top:8px}
+.scr.wide .gridc .mc{padding:10px 14px}
+.scr.wide .toprow>.card{padding:10px 18px!important}
+.scr.wide .gridc .mc:has([data-t]:not(:empty)) .ck+.row{display:none}
+.scr:has(#tb){display:grid;grid-template-columns:auto 1fr auto;column-gap:22px;align-items:center}
+.scr:has(#tb)>h1{grid-column:1;grid-row:1;margin:0!important}
+.scr:has(#tb)>p{grid-column:2;grid-row:1;margin:0!important}
+.scr:has(#tb)>#tb{grid-column:1/-1;grid-row:2;margin-top:6px}
+.scr:has(#tb)>#rs2{grid-column:3;grid-row:1;margin:0!important;width:auto;min-width:240px;padding:12px 28px}
+#tb .ag{padding:10px 14px;margin-top:8px}
+#app:has(#tb){padding-bottom:14px}
+.scr.wide #ss{position:absolute;right:0;top:-6px;width:auto;min-width:280px;margin:0!important;z-index:6}
+.scr.wide:has(#ss[style*="block"]) .dock{display:none}
+.scr.wide .gridc [data-t]:not(:empty){line-height:1.3}
+.scr.wide .gridc [data-t] .fd{margin-top:2px!important}
+.scr.two .pulse{margin-bottom:18px!important}
+.scr.wide .gridc .mc:has([data-t]:not(:empty)) .ck{display:none}
+.scr.wide .gridc .mc [data-t]:not(:empty){margin-top:6px}
 }
 </style>
 </body>
